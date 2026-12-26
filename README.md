@@ -19,8 +19,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 ## Known limitations
 
 - Only ASCII identifiers: an argument such as `{émoji}` is an error.
-- Whitespace is skipped anywhere inside braces, so some strings `rustc` rejects (`{ x}`) are accepted, and `text` can
-  start after leading whitespace.
+- Whitespace is skipped as an extra: a text segment that is only whitespace is left out of the `text` node, and some
+  strings `rustc` rejects (`{:. 3}`) are accepted.
 - A width parameter named `0$` is read as the `0` flag followed by an error.
 - A width or precision parameter named after a format type (`{:x$}`, `{:b$}`, `{:.e$}`) is an error.
 - There are no highlight queries.
