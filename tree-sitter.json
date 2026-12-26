@@ -1,13 +1,13 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "rust-format-args",
       "camelcase": "RustFmt",
       "scope": "source.rust-format-args",
-      "file-types": [
-        ".rust-format-args"
-      ],
-      "injection-regex": "^rust-format-args$"
+      "file-types": ["rust-format-args"],
+      "injection-regex": "^rust-format-args$",
+      "path": "."
     }
   ],
   "metadata": {
@@ -22,15 +22,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/nik-rev/tree-sitter-rust-format-args"
+      "repository": "https://github.com/grammar-grove/tree-sitter-rust-format-args"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
   }
 }

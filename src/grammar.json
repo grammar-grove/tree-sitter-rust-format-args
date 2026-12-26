@@ -336,10 +336,6 @@
         {
           "type": "STRING",
           "value": "E"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
         }
       ]
     },

@@ -1,17 +1,45 @@
 # tree-sitter-rust-format-args
 
-A grammar for Rust's `format_args!`.
+[![CI](https://github.com/grammar-grove/tree-sitter-rust-format-args/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-rust-format-args/actions/workflows/ci.yml)
 
-## Why?
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Rust's `format_args!` strings, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-It's desirable to have syntax highlighting for arguments in format macros, like `format!`, `write!`, etc.
+## Origin
 
-[tree-sitter-rust decided not to add this feature to their parser](https://github.com/tree-sitter/tree-sitter-rust/pull/164), so this grammar exists to be separately used and injected by editors in Rust.
+Forked from [nik-rev/tree-sitter-rust-format-args](https://github.com/nik-rev/tree-sitter-rust-format-args) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Showcase
+## Use
 
-Editor: [Helix](https://github.com/helix-editor/helix)
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-![image](https://github.com/user-attachments/assets/d2b06b05-d922-443f-af31-0bf7219526cb)
+## Known limitations
 
-It can parse the [`format_args!` spec](https://doc.rust-lang.org/std/fmt/index.html#syntax)
+- Only ASCII identifiers: an argument such as `{émoji}` is an error.
+- Whitespace is skipped anywhere inside braces, so some strings `rustc` rejects (`{ x}`) are accepted, and `text` can
+  start after leading whitespace.
+- A width parameter named `0$` is read as the `0` flag followed by an error.
+- A width or precision parameter named after a format type (`{:x$}`, `{:b$}`, `{:.e$}`) is an error.
+- There are no highlight queries.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.
