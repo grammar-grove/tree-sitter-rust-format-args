@@ -282,3 +282,112 @@ hello {{ world }} {hello}
     (argument
       (identifier)))
   (text))
+
+==================
+Width and parameters without fill
+==================
+{:5}{:1$}{:width$}
+---
+
+(format_string
+  (text)
+  (format
+    (colon)
+    (width
+      (count
+        (integer))))
+  (text)
+  (format
+    (colon)
+    (width
+      (count
+        (parameter
+          (argument
+            (integer))))))
+  (text)
+  (format
+    (colon)
+    (width
+      (count
+        (parameter
+          (argument
+            (identifier))))))
+  (text))
+
+==================
+Fill characters that are also other tokens
+==================
+{:x<5}{:?<5}{:->10}{:}<5}{: ^9}
+---
+
+(format_string
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text))
+
+==================
+Alignment character as fill
+==================
+{:>>8}
+---
+
+(format_string
+  (text)
+  (format
+    (colon)
+    (fill)
+    (align)
+    (width
+      (count
+        (integer))))
+  (text))
+
+==================
+Empty format spec before trailing space
+==================
+{: }
+---
+
+(format_string
+  (text)
+  (format
+    (colon))
+  (text))

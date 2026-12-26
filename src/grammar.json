@@ -234,19 +234,6 @@
         }
       ]
     },
-    "fill": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "[^0]"
-        },
-        {
-          "type": "STRING",
-          "value": "0"
-        }
-      ]
-    },
     "align": {
       "type": "CHOICE",
       "members": [
@@ -390,7 +377,12 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "fill"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}
